@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "id": "genai_context_prep",
+  "tasks": [
+    {"id": "prepare_docs", "action": "prepare_docs"},
+    {"id": "normalize_text", "action": "normalize_text", "depends_on": ["prepare_docs"]},
+    {"id": "validate_policy", "action": "validate_policy", "depends_on": ["prepare_docs"]},
+    {"id": "build_context", "action": "build_context", "depends_on": ["normalize_text", "validate_policy"]},
+    {"id": "emit_manifest", "action": "emit_manifest", "depends_on": ["build_context"]}
+  ]
+}

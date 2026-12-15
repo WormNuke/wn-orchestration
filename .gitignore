@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+dist/
+build/
+*.egg-info/
+.ruff_cache/
+wn-run/
+demo-run/
+run-ml/
+run-genai/
+run-swe/

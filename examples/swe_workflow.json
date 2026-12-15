@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "id": "swe_ci_resumable",
+  "tasks": [
+    {"id": "validate_project", "action": "validate_project"},
+    {"id": "lint_check", "action": "lint_check", "depends_on": ["validate_project"]},
+    {"id": "unit_check", "action": "unit_check", "depends_on": ["validate_project"]},
+    {"id": "security_scan", "action": "security_scan", "depends_on": ["validate_project"]},
+    {"id": "aggregate_report", "action": "aggregate_report", "depends_on": ["lint_check", "unit_check", "security_scan"]}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "three",
+  "tasks": [
+    {"id": "one", "action": "record"},
+    {"id": "two", "action": "record", "depends_on": ["one"], "delay_ms": 2000},
+    {"id": "three", "action": "record", "depends_on": ["two"]}
+  ]
+}

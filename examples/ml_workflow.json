@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "id": "ml_linear_eval",
+  "tasks": [
+    {"id": "generate_data", "action": "generate_data"},
+    {"id": "preprocess_data", "action": "preprocess_data", "depends_on": ["generate_data"]},
+    {"id": "fit_model", "action": "fit_model", "depends_on": ["preprocess_data"]},
+    {"id": "evaluate_report", "action": "evaluate_report", "depends_on": ["fit_model"]}
+  ]
+}

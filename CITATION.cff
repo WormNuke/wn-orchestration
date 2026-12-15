@@ -1,0 +1,14 @@
+cff-version: "1.2.0"
+message: "If you use WN Orchestration, please cite the software using this record."
+type: software
+title: "WN Orchestration"
+authors:
+  - name: "WormNuke — WN Orchestration"
+version: "0.1.0"
+repository-code: "https://github.com/WormNuke/wn-orchestration"
+license: MIT
+keywords:
+  - workflow orchestration
+  - checkpointing
+  - recovery
+  - Python

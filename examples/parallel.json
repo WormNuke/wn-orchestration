@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "join",
+  "tasks": [
+    {"id": "left", "action": "record"},
+    {"id": "right", "action": "record"},
+    {"id": "join", "action": "record", "depends_on": ["left", "right"]}
+  ]
+}

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["uv_build==0.13.10"]
+build-backend = "uv_build"
+
+[project]
+name = "wn-orchestration"
+version = "0.1.0"
+description = "Small, offline Python workflow runner with durable checkpoints"
+readme = "README.md"
+keywords = ["workflow", "orchestration", "checkpoint", "resume", "dag", "pipeline", "offline"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "WormNuke" }]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/WormNuke/wn-orchestration"
+Issues = "https://github.com/WormNuke/wn-orchestration/issues"
+Changelog = "https://github.com/WormNuke/wn-orchestration/blob/main/CHANGELOG.md"
+
+[project.scripts]
+wn-orchestration = "wn_orchestration.cli:main"
+
+[tool.uv.build-backend]
+source-include = ["examples/**", "tests/**", "docs/**", "*.md", "CITATION.cff"]
+source-exclude = ["**/__pycache__/**", "**/*.pyc", "SHA256SUMS"]
+
+[tool.ruff]
+line-length = 100
