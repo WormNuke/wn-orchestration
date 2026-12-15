@@ -24,7 +24,7 @@ def run_example() -> dict:
 
     def prepare_docs(ctx: Context) -> None:
         artifacts.mkdir(exist_ok=ctx.attempt > 1)
-        if artifacts.resolve() != artifacts.absolute():
+        if artifacts.resolve() != Path.cwd().resolve() / artifacts:
             raise ValueError("unexpected artifact directory link")
         if raw_path.is_symlink() or (raw_path.exists() and raw_path.stat().st_nlink != 1):
             raise ValueError("unexpected artifact file link")

@@ -4,7 +4,7 @@ The distribution pair consists of `wn_orchestration-0.1.0.tar.gz` and `wn_orches
 
 ## Check artifacts
 
-Use the manifest from a trusted commit. On Linux, run `sha256sum -c SHA256SUMS`. On Windows, compare `Get-FileHash -Algorithm SHA256 dist\wn_orchestration-*` with the manifest. Checksums detect differing bytes. They do not authenticate the publisher or the manifest.
+Save [SHA256SUMS](https://github.com/WormNuke/wn-orchestration/releases/download/v0.1.0/SHA256SUMS) alongside the `dist/` directory. Compare it with the manifest from a trusted commit. On Linux, run `sha256sum -c SHA256SUMS`. On Windows, compare `Get-FileHash -Algorithm SHA256 dist\wn_orchestration-*` with the manifest. Checksums detect differing bytes. They do not authenticate the publisher or the manifest.
 
 ## Reproduce the build and offline acceptance
 

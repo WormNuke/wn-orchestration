@@ -2,7 +2,7 @@
 
 All notable changes are listed here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The project intends to follow [Semantic Versioning](https://semver.org/) once a release is published.
 
-## 0.1.0 — unreleased
+## 0.1.0 — 2026-12-15
 
 ### Added
 
@@ -18,6 +18,7 @@ All notable changes are listed here, newest first. The format follows [Keep a Ch
 
 ### Fixed
 
+- All three application examples accept Windows 8.3 working directory names while still rejecting redirected artifact directories.
 - Resume now raises `StateError` for a missing writer lock and leaves the workspace untouched.
 - The competing-writer test now waits for explicit task readiness and holds the writer until interruption.
 - Resume now checks attempt limits before dispatch or rerun invalidation. Example setup can reuse a directory created by an interrupted attempt.

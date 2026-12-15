@@ -14,7 +14,13 @@ The runner uses the Python standard library. It needs no daemon, database, netwo
 
 ## Install and try it offline
 
-Use a fresh directory with `examples/` and the reviewed wheel in `dist/`. You need Python with `venv`, `ensurepip` and `pip`. From a source checkout, run `uv build --offline` first with a compatible local uv installation. Compare the supplied wheel with the `SHA256SUMS` file in the reviewed commit. The source distribution includes the examples. The wheel contains the runtime and its metadata.
+Use Python 3.11 or newer with `venv`, `ensurepip` and `pip`. To install directly from [GitHub Releases](https://github.com/WormNuke/wn-orchestration/releases/tag/v0.1.0) in an active virtual environment, run this command while online.
+
+```sh
+python -m pip install --no-deps https://github.com/WormNuke/wn-orchestration/releases/download/v0.1.0/wn_orchestration-0.1.0-py3-none-any.whl
+```
+
+For offline installation and the examples, download the [wheel](https://github.com/WormNuke/wn-orchestration/releases/download/v0.1.0/wn_orchestration-0.1.0-py3-none-any.whl) and [source archive](https://github.com/WormNuke/wn-orchestration/releases/download/v0.1.0/wn_orchestration-0.1.0.tar.gz) into `dist/`. [Verify the checksums](docs/release.md) before installing. Extract the source archive and copy its `examples/` folder alongside `dist/`. The wheel contains the runtime and its metadata. From a source checkout, you can instead build both files with `uv build --offline` using uv 0.13.10.
 
 **Windows PowerShell**
 
@@ -117,7 +123,7 @@ Each run directory contains `state.json` and `writer.lock`. Only the `record` ac
 
 | Environment | Coverage |
 | --- | --- |
-| Python | Minimum 3.11. Local validation covered CPython 3.11 and 3.15 on Windows and 3.14 on Linux. Other combinations remain unverified. |
+| Python | Minimum 3.11. The [CI matrix](https://github.com/WormNuke/wn-orchestration/actions/workflows/ci.yml) covers CPython 3.11 and 3.14 on Windows and Linux. |
 | Windows | Junction and hard-link checks passed. Symbolic link creation may require privileges. |
 | Linux | Tested in a network-disabled container, including symbolic links and SIGINT. |
 | macOS | Untested |

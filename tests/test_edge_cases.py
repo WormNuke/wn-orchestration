@@ -4,12 +4,15 @@ from __future__ import annotations
 
 import json
 import os
+import runpy
+import shutil
 import tempfile
 import threading
 import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from unittest.mock import patch
 
 from wn_orchestration import Context, StateError, TaskError, WorkflowError, execute, status
 
@@ -38,6 +41,46 @@ class EdgeCaseAcceptanceTests(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(spec), encoding="utf-8")
         return name
+
+    @unittest.skipUnless(os.name == "nt", "Windows short names")
+    def test_examples_from_short_working_directory(self) -> None:
+        import ctypes
+
+        folder = self.root / "Long example directory"
+        folder.mkdir()
+        short = ctypes.create_unicode_buffer(32768)
+        size = ctypes.windll.kernel32.GetShortPathNameW(str(folder), short, len(short))
+        self.assertTrue(0 < size < len(short))
+        os.chdir(short.value)
+        self.assertTrue(Path.cwd().samefile(folder))
+        if Path.cwd() == Path.cwd().resolve():
+            self.skipTest("short directory aliases unavailable")
+        shutil.copytree(Path(__file__).resolve().parents[1] / "examples", "examples")
+        for name in ("ml", "genai_prep", "swe"):
+            with self.subTest(example=name):
+                runpy.run_path(f"examples/{name}_workflow.py")["run_example"]()
+
+    def test_example_retry_rejects_linked_artifacts(self) -> None:
+        outside = Path("outside").absolute()
+        outside.mkdir()
+        link = Path("run-ml/artifacts").absolute()
+        link.parent.mkdir()
+        if os.name == "nt":
+            import _winapi
+
+            _winapi.CreateJunction(str(outside), str(link))
+        else:
+            link.symlink_to(outside, target_is_directory=True)
+
+        def retry(filename, workspace, *, workers, actions):
+            actions["generate_data"](Context("ml", "generate_data", 2, threading.Event()))
+
+        script = Path(__file__).resolve().parents[1] / "examples/ml_workflow.py"
+        with patch("wn_orchestration.execute", retry):
+            example = runpy.run_path(str(script))
+            with self.assertRaisesRegex(ValueError, "unexpected artifact directory link"):
+                example["run_example"]()
+        self.assertEqual(list(outside.iterdir()), [])
 
     def test_parallel_failure_and_dependency_propagation(self) -> None:
         wf = self._write_wf(

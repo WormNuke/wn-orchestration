@@ -21,7 +21,7 @@ def run_example() -> dict:
 
     def generate_data(ctx: Context) -> None:
         artifacts.mkdir(exist_ok=ctx.attempt > 1)
-        if artifacts.resolve() != artifacts.absolute():
+        if artifacts.resolve() != Path.cwd().resolve() / artifacts:
             raise ValueError("unexpected artifact directory link")
         if raw_csv.is_symlink() or (raw_csv.exists() and raw_csv.stat().st_nlink != 1):
             raise ValueError("unexpected artifact file link")

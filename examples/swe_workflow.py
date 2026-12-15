@@ -24,7 +24,7 @@ def run_example() -> dict:
     def validate_project(ctx: Context) -> None:
         call_log.put((ctx.task, ctx.attempt))
         proj.mkdir(exist_ok=ctx.attempt > 1)
-        if proj.resolve() != proj.absolute():
+        if proj.resolve() != Path.cwd().resolve() / proj:
             raise ValueError("unexpected artifact directory link")
         if sample_py.is_symlink() or (sample_py.exists() and sample_py.stat().st_nlink != 1):
             raise ValueError("unexpected artifact file link")
